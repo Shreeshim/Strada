@@ -34,8 +34,10 @@ pub(in crate::ui) fn sidebar_split() -> gtk::Paned {
 }
 
 pub(in crate::ui) fn sidebar_rail_button_size() -> i32 {
-    // Match the compact header toggle; the rail supplies its own side gutters.
-    (24.0 * PreferenceManager::shared().interface_scale()).round() as i32
+    // Keep the rail at least as wide as the compact header toggle or its icons.
+    let preferences = PreferenceManager::shared();
+    let base = preferences.sidebar_icon_size().max(24);
+    (f64::from(base) * preferences.interface_scale()).round() as i32
 }
 
 pub(in crate::ui) fn sidebar_rail_width() -> i32 {
@@ -100,9 +102,18 @@ pub(in crate::ui) fn sidebar_fits_without_preview(content: &gtk::Paned) -> Optio
 
 const SIDEBAR_TRANSITION: Duration = Duration::from_millis(300);
 
-pub(in crate::ui) fn bind_sidebar_text_size(paned: &gtk::Paned, sidebar: &SidebarView) {
+pub(in crate::ui) fn bind_sidebar_sizing(paned: &gtk::Paned, sidebar: &SidebarView) {
     let sidebar = Rc::downgrade(&sidebar.state);
-    PreferenceManager::shared().bind_interface_scale(paned, move |widget, scale| {
+    let preferences = PreferenceManager::shared();
+    let icon_sidebar = sidebar.clone();
+    preferences.bind_preference(paned, PreferenceManager::sidebar_icon_size, move |_, _| {
+        if let Some(sidebar) = icon_sidebar.upgrade()
+            && sidebar.rail.get()
+        {
+            sidebar.apply_rail(true);
+        }
+    });
+    preferences.bind_interface_scale(paned, move |widget, scale| {
         let paned = widget.downcast_ref::<gtk::Paned>().expect("sidebar split");
         if paned.position() > 0 {
             let Some(shell) = paned.start_child() else {

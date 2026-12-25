@@ -103,6 +103,18 @@ fn sidebar_folder_customization_loads_and_updates_across_windows() {
             for state in &sidebars {
                 state.set_rail(true);
             }
+            let initial_rail_width = first.content.sidebar.widget.width_request();
+            manager.set_sidebar_icon_size(36);
+            let large_size = (36.0 * manager.interface_scale()).round() as i32;
+            for state in &sidebars {
+                assert_eq!(sidebar_image(state, &location).pixel_size(), large_size);
+            }
+            assert!(first.content.sidebar.widget.width_request() > initial_rail_width);
+            manager.set_sidebar_icon_size(17);
+            assert_eq!(
+                first.content.sidebar.widget.width_request(),
+                initial_rail_width
+            );
             for (location, fallback) in &cases {
                 let path = location.native_path().expect("folder path");
                 manager.set_folder_color(path, Some(FolderColorValue::Custom("#123456".into())));

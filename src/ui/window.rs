@@ -97,7 +97,7 @@ use sidebar_trash::{TrashContents, TrashMenuRows, event_changes_trash_contents};
 pub(super) use sidebar_view::SidebarView;
 use sidebar_width::animate_sidebar;
 pub(super) use sidebar_width::{
-    MIN_SIDEBAR_WIDTH, SIDEBAR_WIDTH, bind_sidebar_text_size, preferred_sidebar_width,
+    MIN_SIDEBAR_WIDTH, SIDEBAR_WIDTH, bind_sidebar_sizing, preferred_sidebar_width,
     sidebar_rail_width, sidebar_split,
 };
 pub(in crate::ui) use sidebar_width::{RailPolicy, SidebarFit, sidebar_fits_without_preview};

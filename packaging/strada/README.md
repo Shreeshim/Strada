@@ -9,7 +9,7 @@ The store build additionally disables runtime desktop integration installers.
 Run `./packaging/strada/build.sh deb`. The script uses dpkg-shlibdeps to derive
 library requirements, includes the launcher, icons, AppStream metadata and
 licenses, and writes the Debian package to `target/dist`. Run
-`apt-get -s install ./target/dist/strada_1.0.0_amd64.deb` to check dependencies.
+`apt-get -s install ./target/dist/strada_1.0.1_amd64.deb` to check dependencies.
 
 ## Experimental store packaging
 

@@ -204,6 +204,7 @@ fn assert_saved_sidebar(manager: &PreferenceManager) {
 
 fn assert_saved_views_and_updates(manager: &PreferenceManager) {
     assert_eq!(manager.text_size(), TextSize::new(24));
+    assert_eq!(manager.sidebar_icon_size(), 28);
     assert_eq!(
         manager.sort_preferences(),
         ViewPreferences {

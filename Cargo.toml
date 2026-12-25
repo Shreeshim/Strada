@@ -75,7 +75,7 @@ strata-test-support = { version = "0.0.0", path = "crates/strata-test-support" }
 
 [package]
 name = "strada"
-version = "1.0.0"
+version = "1.0.1"
 edition.workspace = true
 description = "A fast, keyboard-first file manager for Linux"
 authors.workspace = true

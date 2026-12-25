@@ -63,6 +63,7 @@ impl Default for Preferences {
             sidebar_compact: false,
             show_hidden: false,
             text_size: TextSize::default(),
+            sidebar_icon_size: default_sidebar_icon_size(),
             corner_roundness: CornerRoundness::default(),
             interface_font: None,
             interface_renderer: InterfaceRenderer::default(),
@@ -187,6 +188,10 @@ pub(super) fn default_sort_direction() -> String {
 
 pub(super) fn default_full_volume() -> f64 {
     1.0
+}
+
+pub(super) fn default_sidebar_icon_size() -> i32 {
+    crate::assets::DEFAULT_SIDEBAR_ICON_SIZE
 }
 
 pub(super) fn default_icons_thumbnail_size() -> i32 {

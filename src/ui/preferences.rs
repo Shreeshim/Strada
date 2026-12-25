@@ -75,6 +75,7 @@ use persistence::{
     SettingKey, parse_preferences, read_loaded_preferences, read_state_file, record_changes,
     settings_path,
 };
+pub(in crate::ui) use sidebar_settings::{MAX_SIDEBAR_ICON_SIZE, MIN_SIDEBAR_ICON_SIZE};
 pub(in crate::ui) use stored::{
     MAX_PREVIEW_VIDEO_START, SEARCH_ENTRY_LIMIT_CHOICES, SEARCH_TIME_LIMIT_CHOICES,
 };
@@ -235,6 +236,8 @@ pub(in crate::ui) struct Preferences {
     show_hidden: bool,
     #[serde(default)]
     text_size: TextSize,
+    #[serde(default = "defaults::default_sidebar_icon_size")]
+    sidebar_icon_size: i32,
     #[serde(default)]
     corner_roundness: CornerRoundness,
     #[serde(default, skip_serializing_if = "Option::is_none")]

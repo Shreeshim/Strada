@@ -290,7 +290,7 @@ impl ChooserPanes {
         bind_chooser_sidebar_modes(&sidebar, sidebar_toggle, theme);
         let content = crate::ui::window::sidebar_split();
         sidebar.widget.set_size_request(MIN_SIDEBAR_WIDTH, -1);
-        crate::ui::window::bind_sidebar_text_size(&content, &sidebar);
+        crate::ui::window::bind_sidebar_sizing(&content, &sidebar);
         content.set_start_child(Some(&sidebar.widget));
         if confined {
             sidebar.widget.set_visible(false);

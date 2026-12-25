@@ -12,8 +12,8 @@ use crate::{
     ui::{
         controls::{number_stepper, segmented_control},
         preferences::{
-            CornerRoundness, FileIconColors, InterfaceRenderer, OmarchyVariant, PreferenceManager,
-            TextSize,
+            CornerRoundness, FileIconColors, InterfaceRenderer, MAX_SIDEBAR_ICON_SIZE,
+            MIN_SIDEBAR_ICON_SIZE, OmarchyVariant, PreferenceManager, TextSize,
         },
         theme::{Theme, ThemeManager, ThemeTokens},
     },
@@ -346,8 +346,29 @@ fn append_follow_omarchy_option(content: &gtk::Box, themes: &Rc<ThemeManager>) -
     follow
 }
 
+fn sidebar_icon_size_option(preferences: &Rc<PreferenceManager>) -> gtk::Box {
+    let control = number_stepper(
+        MIN_SIDEBAR_ICON_SIZE as u32,
+        MAX_SIDEBAR_ICON_SIZE as u32,
+        1,
+    );
+    crate::ui::accessibility::set_label(&control, &crate::i18n::tr("Sidebar icon size in pixels"));
+    bind_number(
+        preferences,
+        &control,
+        |manager| f64::from(manager.sidebar_icon_size()),
+        |manager, value| manager.set_sidebar_icon_size(value as i32),
+    );
+    super::control_row(
+        "Sidebar icon size",
+        "Base size for pinned locations and device icons. Interface scaling still applies.",
+        &control,
+    )
+}
+
 fn append_file_icon_colors_option(content: &gtk::Box, preferences: &Rc<PreferenceManager>) {
     let group = super::settings_group(content, "FILE ICONS");
+    group.append(&sidebar_icon_size_option(preferences));
     let choice = super::bindings::choice_menu(
         preferences,
         "File icon colors",

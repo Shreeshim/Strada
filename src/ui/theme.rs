@@ -145,6 +145,7 @@ struct AppearancePreferences {
     theme: String,
     omarchy_variant: OmarchyVariant,
     text_size: TextSize,
+    sidebar_icon_size: i32,
     corner_roundness: CornerRoundness,
     interface_font: Option<String>,
     element_glow: bool,
@@ -158,6 +159,7 @@ impl AppearancePreferences {
             theme: preferences.selected_theme_id(),
             omarchy_variant: preferences.omarchy_variant(),
             text_size: preferences.text_size(),
+            sidebar_icon_size: preferences.sidebar_icon_size(),
             corner_roundness: preferences.corner_roundness(),
             interface_font: preferences.interface_font(),
             element_glow: preferences.element_glow(),
@@ -663,15 +665,16 @@ impl ThemeManager {
         } else {
             "transparent"
         };
+        let sidebar_icon_size = self.preferences.sidebar_icon_size();
         self.provider.load_from_string(&format!(
             "{}\n@define-color strata_glow {glow};\n",
-            tokens_css(tokens, root_font_px)
+            tokens_css(tokens, root_font_px, sidebar_icon_size)
         ));
         let family = self.preferences.interface_font();
         self.font_provider
             .load_from_string(&font::stylesheet(family.as_deref()));
         apply_interface_font(family.as_deref(), root_font_px);
-        crate::assets::set_interface_icon_scale(root_font_px / 13.0);
+        crate::assets::set_interface_icon_sizes(root_font_px / 13.0, sidebar_icon_size);
         let dark_background =
             parse_rgb_channels(&tokens.background).is_none_or(|[red, green, blue]| {
                 u32::from(red) * 299 + u32::from(green) * 587 + u32::from(blue) * 114 < 128_000

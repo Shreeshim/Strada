@@ -395,7 +395,7 @@ fn browser_split(
     content.set_end_child(Some(&browser.widget()));
     bind_sidebar_toggle(&content, sidebar, toggle, preview);
     bind_sidebar_modes(sidebar, toggle, preferences);
-    super::super::bind_sidebar_text_size(&content, sidebar);
+    super::super::bind_sidebar_sizing(&content, sidebar);
     content
 }
 

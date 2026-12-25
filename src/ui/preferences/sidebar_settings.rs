@@ -4,7 +4,23 @@
 
 use super::*;
 
+pub(in crate::ui) const MIN_SIDEBAR_ICON_SIZE: i32 = 12;
+pub(in crate::ui) const MAX_SIDEBAR_ICON_SIZE: i32 = 36;
+
 impl PreferenceManager {
+    pub fn sidebar_icon_size(&self) -> i32 {
+        self.preferences
+            .borrow()
+            .sidebar_icon_size
+            .clamp(MIN_SIDEBAR_ICON_SIZE, MAX_SIDEBAR_ICON_SIZE)
+    }
+
+    pub fn set_sidebar_icon_size(&self, size: i32) {
+        self.preferences.borrow_mut().sidebar_icon_size =
+            size.clamp(MIN_SIDEBAR_ICON_SIZE, MAX_SIDEBAR_ICON_SIZE);
+        self.save_preferences();
+    }
+
     pub fn sidebar_order(&self) -> Vec<String> {
         self.preferences.borrow().sidebar_order.clone()
     }

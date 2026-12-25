@@ -87,6 +87,7 @@ fn all_preference_setters_publish_and_persist_without_duplicate_notifications() 
                 |m| m.set_sidebar_compact(false),
                 |m| m.set_sort_preferences(ViewPreferences::default()),
                 |m| m.set_text_size(TextSize::new(11)),
+                |m| m.set_sidebar_icon_size(20),
                 |m| m.set_corner_roundness(CornerRoundness::new(150)),
                 |m| m.set_interface_font(None),
                 |m| m.set_interface_renderer(InterfaceRenderer::System),

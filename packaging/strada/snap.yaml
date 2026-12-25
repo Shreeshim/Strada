@@ -1,5 +1,5 @@
 name: strada
-version: '1.0.0'
+version: '1.0.1'
 base: core26
 architectures: [amd64]
 grade: devel
@@ -11,6 +11,17 @@ description: |
   preview and keep browsing with the arrow keys. Zoom with the wheel,
   drag to pan and double-click to fit the image or video.
   This independent fork of Strata uses package-managed updates.
+layout:
+  /usr/bin/bwrap:
+    bind-file: $SNAP/usr/bin/bwrap
+  /usr/bin/ffmpeg:
+    bind-file: $SNAP/usr/bin/ffmpeg
+  /usr/bin/ffprobe:
+    bind-file: $SNAP/usr/bin/ffprobe
+  /usr/lib/strada-media:
+    bind: $SNAP/usr/lib/strada-media
+  /usr/lib/strada-gnome:
+    bind: $SNAP/gnome-platform/usr/lib/x86_64-linux-gnu
 plugs:
   gnome-core26:
     interface: content

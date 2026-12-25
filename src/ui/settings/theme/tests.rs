@@ -352,3 +352,43 @@ fn interface_font_choices_follow_the_preference_across_windows() {
         },
     );
 }
+
+#[test]
+fn sidebar_icon_size_control_updates_icons_and_saves_without_changing_text() {
+    gtk_test(
+        "ui::settings::theme::tests::sidebar_icon_size_control_updates_icons_and_saves_without_changing_text",
+        || {
+            let theme = ThemeManager::shared();
+            let preferences = PreferenceManager::shared();
+            let row = sidebar_icon_size_option(&preferences);
+            let control = row
+                .last_child()
+                .and_downcast::<gtk::SpinButton>()
+                .expect("sidebar icon size control");
+            let sidebar = crate::assets::sidebar_icon(icons::HOME);
+            let toolbar = crate::assets::chrome_icon(icons::HOME);
+            let text_size = preferences.text_size();
+            let toolbar_size = toolbar.pixel_size();
+            let scaled = |size| (f64::from(size) * preferences.interface_scale()).round() as i32;
+
+            assert_eq!(control.value(), 17.0);
+            assert_eq!(sidebar.pixel_size(), scaled(17));
+            for size in [36, 12] {
+                control.set_value(f64::from(size));
+                assert_eq!(preferences.sidebar_icon_size(), size);
+                assert_eq!(sidebar.pixel_size(), scaled(size));
+                assert_eq!(
+                    crate::assets::sidebar_icon(icons::FOLDER).pixel_size(),
+                    scaled(size)
+                );
+                assert_eq!(preferences.text_size(), text_size);
+                assert_eq!(toolbar.pixel_size(), toolbar_size);
+            }
+            crate::storage::writer::settle();
+            let path = crate::ui::preferences::config_directory().join("settings.toml");
+            let saved = std::fs::read_to_string(path).expect("saved settings");
+            assert!(saved.contains("sidebar_icon_size = 12"));
+            drop(theme);
+        },
+    );
+}

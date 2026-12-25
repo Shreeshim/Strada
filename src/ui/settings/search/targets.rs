@@ -291,6 +291,12 @@ pub(super) const TARGETS: &[Target] = &[
         aliases: "appearance corners radius rounded square shape borders",
     },
     Target {
+        id: "sidebar-icon-size",
+        page: "theme",
+        title: "Sidebar icon size",
+        aliases: "appearance sidebar rail left panel pinned places devices icons pixels",
+    },
+    Target {
         id: "show-thumbnails",
         page: "theme",
         title: "Show thumbnails",

@@ -237,6 +237,25 @@ pub(crate) enum IconContext {
 const JETBRAINS_MONO: &[u8] = include_bytes!("../data/fonts/JetBrainsMono[wght].ttf");
 
 pub const CHROME_ICON_PX: i32 = 16;
+pub(crate) const DEFAULT_SIDEBAR_ICON_SIZE: i32 = 17;
+
+#[derive(Clone, Copy)]
+enum InterfaceIconSize {
+    Fixed(i32),
+    Sidebar,
+}
+
+impl InterfaceIconSize {
+    fn scaled(self) -> i32 {
+        let base = match self {
+            Self::Fixed(pixels) => pixels,
+            Self::Sidebar => SIDEBAR_ICON_SIZE.get(),
+        };
+        (f64::from(base) * INTERFACE_ICON_SCALE.get())
+            .round()
+            .max(1.0) as i32
+    }
+}
 
 struct PrimaryIcon {
     image: glib::WeakRef<gtk::Image>,
@@ -245,7 +264,8 @@ struct PrimaryIcon {
 
 thread_local! {
     static INTERFACE_ICON_SCALE: Cell<f64> = const { Cell::new(1.0) };
-    static INTERFACE_ICONS: RefCell<Vec<(glib::WeakRef<gtk::Image>, i32)>> = const { RefCell::new(Vec::new()) };
+    static SIDEBAR_ICON_SIZE: Cell<i32> = const { Cell::new(DEFAULT_SIDEBAR_ICON_SIZE) };
+    static INTERFACE_ICONS: RefCell<Vec<(glib::WeakRef<gtk::Image>, InterfaceIconSize)>> = const { RefCell::new(Vec::new()) };
     static PRIMARY_ICON_COLOR: RefCell<String> = RefCell::new("#8bc9eb".to_owned());
     static PRIMARY_ICONS: RefCell<Vec<PrimaryIcon>> = const { RefCell::new(Vec::new()) };
     static TEXT_ICON_COLOR: RefCell<String> = RefCell::new("#e6edf3".to_owned());
@@ -296,35 +316,40 @@ pub fn register_icon_theme() {
 }
 
 pub fn primary_icon(name: &str, pixel_size: i32) -> gtk::Image {
+    sized_primary_icon(name, InterfaceIconSize::Fixed(pixel_size))
+}
+
+pub(crate) fn sidebar_icon(name: &str) -> gtk::Image {
+    sized_primary_icon(name, InterfaceIconSize::Sidebar)
+}
+
+fn sized_primary_icon(name: &str, size: InterfaceIconSize) -> gtk::Image {
     let image = gtk::Image::new();
-    register_interface_icon(&image, pixel_size);
+    register_interface_icon(&image, size);
     set_primary_icon(&image, name);
     image
 }
 
-pub fn set_interface_icon_scale(scale: f64) {
+pub fn set_interface_icon_sizes(scale: f64, sidebar_size: i32) {
     INTERFACE_ICON_SCALE.set(scale);
+    SIDEBAR_ICON_SIZE.set(sidebar_size);
     INTERFACE_ICONS.with(|icons| {
-        icons.borrow_mut().retain(|(weak, base)| {
+        icons.borrow_mut().retain(|(weak, size)| {
             let Some(image) = weak.upgrade() else {
                 return false;
             };
-            image.set_pixel_size((f64::from(*base) * scale).round().max(1.0) as i32);
+            image.set_pixel_size(size.scaled());
             true
         });
     });
 }
 
-fn register_interface_icon(image: &gtk::Image, base: i32) {
-    image.set_pixel_size(
-        (f64::from(base) * INTERFACE_ICON_SCALE.get())
-            .round()
-            .max(1.0) as i32,
-    );
+fn register_interface_icon(image: &gtk::Image, size: InterfaceIconSize) {
+    image.set_pixel_size(size.scaled());
     INTERFACE_ICONS.with(|icons| {
         let mut icons = icons.borrow_mut();
         icons.retain(|(image, _)| image.upgrade().is_some());
-        icons.push((image.downgrade(), base));
+        icons.push((image.downgrade(), size));
     });
     image.connect_scale_factor_notify(|image| {
         for (registry, color) in [
@@ -355,7 +380,7 @@ fn register_interface_icon(image: &gtk::Image, base: i32) {
 
 pub fn text_icon(name: &str, pixel_size: i32) -> gtk::Image {
     let image = gtk::Image::new();
-    register_interface_icon(&image, pixel_size);
+    register_interface_icon(&image, InterfaceIconSize::Fixed(pixel_size));
     let color = TEXT_ICON_COLOR.with(|color| color.borrow().clone());
     apply_primary_icon(&image, name, &color);
     TEXT_ICONS.with(|icons| register_icon(icons, &image, name));
@@ -370,7 +395,7 @@ pub fn set_text_icon_color(color: &str) {
 pub fn chrome_icon(name: &str) -> gtk::Image {
     let image = gtk::Image::new();
     image.add_css_class("chrome-icon");
-    register_interface_icon(&image, CHROME_ICON_PX);
+    register_interface_icon(&image, InterfaceIconSize::Fixed(CHROME_ICON_PX));
     set_primary_icon(&image, name);
     // Fill stretches paintables when desktop themes allocate extra button space.
     image.set_halign(gtk::Align::Center);
@@ -470,7 +495,7 @@ pub fn primary_icon_color() -> String {
 
 pub fn danger_icon(name: &str, pixel_size: i32) -> gtk::Image {
     let image = gtk::Image::new();
-    register_interface_icon(&image, pixel_size);
+    register_interface_icon(&image, InterfaceIconSize::Fixed(pixel_size));
     let color = DANGER_ICON_COLOR.with(|color| color.borrow().clone());
     apply_primary_icon(&image, name, &color);
     DANGER_ICONS.with(|icons| register_icon(icons, &image, name));

@@ -21,7 +21,7 @@ The first Strada release is in testing.
 Download the Debian package and run this from its directory.
 
 ```sh
-sudo apt install ./strada_1.0.0_amd64.deb
+sudo apt install ./strada_1.0.1_amd64.deb
 ```
 
 Launch **Strada** from the applications menu or run `strada`. Its desktop ID is
