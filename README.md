@@ -4,13 +4,15 @@
 
 Strada is a GTK 4 file manager for Linux. It is an independent fork of
 [Strata 1.2.2](https://github.com/LGSE/strata/tree/ed544cf3bbb3968299ed8223148a65823739d48f).
-The first Strada release is in testing.
+Inspired by macOS Finder, Strada features Miller columns for navigating folders.
+Press **Space** to open a floating preview, play video and audio, and zoom or pan
+images while keeping the file browser available for keyboard navigation.
 
 ## Browsing
 
 * Press **Space** on a file to open a floating preview. Keep browsing with the arrow keys.
   Press Space again to close the preview. Single-click previews are off by default.
-* Previews start at 80% of the browser window size. Use the wheel or pinch to zoom an image
+* Play and pause audio and video in the preview. Previews start at 80% of the browser window size. Use the wheel or pinch to zoom an image
   or video, drag to pan, and double-click or double-tap to fit.
 * Use **+** alongside Search to create a folder. Backspace moves an eligible selection
   to Trash, including in the first column. Text fields keep normal editing behavior.
