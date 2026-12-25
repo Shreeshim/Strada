@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.shreeshim.Strada</id>
+  <name>Strada</name>
+  <summary>Browse folders in columns and preview files in a floating window</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="io.github.shreeshim"><name>Strada contributors</name></developer>
+  <description>
+    <p>Strada is a Linux file manager with tabs, a column browser, a list view and an icon grid. Press Space to open a floating preview and keep browsing with the arrow keys.</p>
+    <p>Zoom and pan images or videos, double-click to fit, and track long file operations while you work. Strada is an independent fork of Strata.</p>
+  </description>
+  <launchable type="desktop-id">io.github.shreeshim.Strada.desktop</launchable>
+  <categories><category>Utility</category><category>FileManager</category></categories>
+  <url type="homepage">https://github.com/Shreeshim/Strada</url>
+  <url type="bugtracker">https://github.com/Shreeshim/Strada/issues</url>
+  <provides><binary>strada</binary></provides>
+  <content_rating type="oars-1.1"/>
+  <releases><release version="1.0.0" date="2026-12-25" type="development"/></releases>
+</component>

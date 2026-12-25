@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+# Run inside the GNOME SDK. Keep PDF data access local.
+cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/app -DCMAKE_INSTALL_LIBDIR=lib \
+  -DCMAKE_BUILD_TYPE=Release -DENABLE_QT5=OFF -DENABLE_QT6=OFF -DENABLE_CPP=OFF \
+  -DBUILD_GTK_TESTS=OFF -DBUILD_CPP_TESTS=OFF -DBUILD_MANUAL_TESTS=OFF \
+  -DENABLE_BOOST=OFF -DENABLE_LIBCURL=OFF -DENABLE_GPGME=OFF -DENABLE_NSS3=OFF \
+  -DENABLE_UTILS=OFF -DENABLE_GOBJECT_INTROSPECTION=OFF -DENABLE_GLIB=ON
+cmake --build build --parallel 10
+cmake --install build
+install -Dm644 COPYING /app/share/licenses/poppler/COPYING

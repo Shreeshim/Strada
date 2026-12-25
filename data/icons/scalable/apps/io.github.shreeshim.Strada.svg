@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Strada</title>
+  <defs>
+    <linearGradient id="coffee" x2=".3" y2="1">
+      <stop stop-color="#4e2c25"/><stop offset="1" stop-color="#210e0e"/>
+    </linearGradient>
+    <linearGradient id="cream" x2=".4" y2="1">
+      <stop stop-color="#faead9"/><stop offset="1" stop-color="#ebcfb3"/>
+    </linearGradient>
+    <clipPath id="shape"><rect width="512" height="512" rx="127"/></clipPath>
+  </defs>
+  <g clip-path="url(#shape)">
+    <path fill="url(#coffee)" d="M0 0H512V512H0Z"/>
+    <path fill="url(#cream)" d="M282 0H512V512H243L281 338Q283 333 277 330L227 302Q220 298 223 289C242 218 258 92 282 0Z"/>
+    <rect fill="#f8e4cc" x="138" y="165" width="32" height="79" rx="16"/>
+    <rect fill="#381b17" x="341" y="165" width="32" height="79" rx="16"/>
+  </g>
+</svg>

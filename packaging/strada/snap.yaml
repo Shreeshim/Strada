@@ -1,0 +1,27 @@
+name: strada
+version: '1.0.0'
+base: core26
+architectures: [amd64]
+grade: devel
+confinement: strict
+license: MIT
+summary: Browse folders in columns with a floating media preview
+description: |
+  Strada is a tabbed file manager for Linux. Press Space for a separate
+  preview and keep browsing with the arrow keys. Zoom with the wheel,
+  drag to pan and double-click to fit the image or video.
+  This independent fork of Strata uses package-managed updates.
+plugs:
+  gnome-core26:
+    interface: content
+    target: $SNAP/gnome-platform
+    default-provider: gnome-core26
+environment:
+  SNAP_DESKTOP_RUNTIME: $SNAP/gnome-platform
+  LD_LIBRARY_PATH: $SNAP/gnome-platform/usr/lib/x86_64-linux-gnu:$SNAP/gnome-platform/usr/lib
+  XDG_DATA_DIRS: $SNAP/usr/share:$SNAP/gnome-platform/usr/share:/usr/share
+apps:
+  strada:
+    command: bin/launch
+    common-id: io.github.shreeshim.Strada
+    plugs: [desktop, desktop-legacy, wayland, x11, home, removable-media, opengl, audio-playback, gsettings, network, unity7]

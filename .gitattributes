@@ -1,0 +1,4 @@
+# PDF xref entries are fixed-width and end with a space before LF.
+tests/fixtures/documents/*.pdf whitespace=-blank-at-eol
+# Preserve context prefixes and final context lines in unified patches.
+tests/qa/mutations/*.patch whitespace=-blank-at-eol,-blank-at-eof
