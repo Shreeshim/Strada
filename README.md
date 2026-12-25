@@ -12,10 +12,15 @@ images while keeping the file browser available for keyboard navigation.
 
 * Press **Space** on a file to open a floating preview. Keep browsing with the arrow keys.
   Press Space again to close the preview. Single-click previews are off by default.
-* Play and pause audio and video in the preview. Previews start at 80% of the browser window size. Use the wheel or pinch to zoom an image
-  or video, drag to pan, and double-click or double-tap to fit.
+* Play and pause audio and video in the preview. Previews start at 80% of the browser
+  window size. Use the wheel or pinch to zoom an image or video, drag to pan, and
+  double-click or double-tap to fit.
+* Open multiple folders in tabs and switch between them.
 * Use **+** alongside Search to create a folder. Backspace moves an eligible selection
   to Trash, including in the first column. Text fields keep normal editing behavior.
+* Adjust sidebar icon size and thumbnail size in Icons view. Strada can remember
+  thumbnail size and sorting for each folder.
+* Select a theme, follow the system light or dark mode, and create custom themes.
 * Monitor transfers in the progress view. Restored tabs load the active folder first.
 
 ## Ubuntu 26.04 on amd64
